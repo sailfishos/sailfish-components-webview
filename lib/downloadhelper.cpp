@@ -22,6 +22,7 @@
   This is an internal helper class used to help with file management.
 */
 
+#include <QDir>
 #include <QFileInfo>
 #include <QRegularExpression>
 
@@ -82,7 +83,9 @@ QString SailfishOS::WebEngineUtils::DownloadHelper::createUniqueFileUrl(QString 
     }
 
     const QByteArray extension = fileNameBuf.mid(dotPosition);
-    const QByteArray pathBuf = path.toUtf8() + '/';
+    const QString directory = path.startsWith(QLatin1String("~/"))
+            ? QDir::homePath() + path.mid(1) : path;
+    const QByteArray pathBuf = directory.toUtf8() + '/';
 
     QByteArray result;
     QByteArray suffix = extension;
