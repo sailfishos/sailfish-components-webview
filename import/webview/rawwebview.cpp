@@ -21,7 +21,6 @@
 #include <QtGui/QStyleHints>
 #include <QtGui/QMouseEvent>
 #include <QtQuick/QQuickWindow>
-#include <private/qquickwindow_p.h>
 
 #define CONTENT_ORIENTATION_CHANGED QLatin1String("embed:contentOrientationChanged")
 

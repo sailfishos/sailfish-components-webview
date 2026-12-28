@@ -26,6 +26,9 @@ namespace Popups {
 void SailfishOSWebViewPopupsPlugin::registerTypes(const char *uri)
 {
     Q_ASSERT(uri == QLatin1String("Sailfish.WebView.Popups"));
+#if QT_VERSION >= QT_VERSION_CHECK(5, 9, 0)
+    qmlRegisterModule(uri, 1, 0);
+#endif
 }
 
 void SailfishOSWebViewPopupsPlugin::initializeEngine(QQmlEngine *engine, const char *uri)

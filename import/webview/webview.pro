@@ -9,7 +9,7 @@ TARGETPATH = $$[QT_INSTALL_QML]/$$MODULENAME
 include(../../defaults.pri)
 
 CONFIG += link_pkgconfig plugin
-QT += quick quick-private
+QT += quick
 PKGCONFIG += qt5embedwidget
 
 QMAKE_CXXFLAGS += -fPIC

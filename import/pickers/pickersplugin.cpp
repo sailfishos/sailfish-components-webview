@@ -20,8 +20,12 @@ namespace WebView {
 
 namespace Pickers {
 
-void SailfishOSWebViewPickersPlugin::registerTypes(const char *)
+void SailfishOSWebViewPickersPlugin::registerTypes(const char *uri)
 {
+    Q_ASSERT(uri == QLatin1String("Sailfish.WebView.Pickers"));
+#if QT_VERSION >= QT_VERSION_CHECK(5, 9, 0)
+    qmlRegisterModule(uri, 1, 0);
+#endif
 }
 
 void SailfishOSWebViewPickersPlugin::initializeEngine(QQmlEngine *engine, const char *uri)

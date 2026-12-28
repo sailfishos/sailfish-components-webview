@@ -25,6 +25,7 @@ PasswordManagerDialog 1.0 PasswordManagerDialog.qml
 PromptDialog 1.0 PromptDialog.qml
 BlockedTabPopupDialog 1.0 BlockedTabPopupDialog.qml
 ContextMenu 1.0 ContextMenu.qml
+ContextMenuItem 1.0 ContextMenuItem.qml
 SelectorDialog 1.0 SelectorDialog.qml
 PopupOpener 1.0 PopupOpener.qml
 PromptLabel 1.0 PromptLabel.qml
