@@ -170,7 +170,15 @@ void SailfishOS::WebEngineSettings::initialize()
         pixelRatio = qRound(pixelRatio);
     }
 
-    engineSettings->setPixelRatio(pixelRatio);
+    // Keep an explicit profile or application preference in effect.
+    const auto setDefaultPixelRatio = [webEngine, pixelRatio]() {
+        webEngine->notifyObservers(QStringLiteral("embed:setDefaultPixelRatio"), QString::number(pixelRatio));
+    };
+    if (engineSettings->isInitialized()) {
+        setDefaultPixelRatio();
+    } else {
+        connect(engineSettings, &SailfishOS::WebEngineSettings::initialized, webEngine, setDefaultPixelRatio);
+    }
 
     // Guard preferences that should be written only once. If a preference needs to be
     // forcefully written upon each start that should happen before this.
